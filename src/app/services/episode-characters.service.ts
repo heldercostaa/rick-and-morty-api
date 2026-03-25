@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 const episodeCharactersParams = z.object({
   id: z.number(),
@@ -11,9 +11,7 @@ type EpisodeCharactersResult = {
 };
 
 export class EpisodeCharactersService {
-  async execute({
-    id,
-  }: EpisodeCharactersParams): Promise<EpisodeCharactersResult> {
+  async execute({ id }: EpisodeCharactersParams): Promise<EpisodeCharactersResult> {
     return { message: `Chars of episode ${id}` };
   }
 }

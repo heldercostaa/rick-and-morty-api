@@ -1,14 +1,14 @@
-import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
-import { z } from "zod";
-import { EpisodeCharactersService } from "../services/episode-characters.service";
+import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
+import { z } from 'zod';
+import { EpisodeCharactersService } from '../services/episode-characters.service';
 
 export class EpisodeCharactersController {
   public handle: FastifyPluginAsyncZod = async (server) => {
     server.get(
-      "/:id",
+      '/:id',
       {
         schema: {
-          summary: "Get all characters information of an episode route",
+          summary: 'Get all characters information of an episode route',
           params: z.object({ id: z.coerce.number() }),
           response: {
             200: z.object({ message: z.string() }),
@@ -24,7 +24,7 @@ export class EpisodeCharactersController {
         const { message } = await episodeCharactersService.execute({ id });
 
         return reply.status(200).send({ message });
-      },
+      }
     );
   };
 }
