@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { RickAndMortyApiError } from '@/errors/rick-and-morty-api-error';
 
 const episodeResponseSchema = z.object({
   id: z.number(),
@@ -41,11 +42,11 @@ export class RickAndMortyApi {
   async getEpisode(id: number): Promise<EpisodeResponse> {
     const response = await fetch(`${this.baseUrl}/episode/${id}`);
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch episode');
-    }
-
     const data = await response.json();
+
+    if (!response.ok) {
+      throw new RickAndMortyApiError((data as any)?.error);
+    }
 
     return episodeResponseSchema.parse(data);
   }
@@ -54,11 +55,11 @@ export class RickAndMortyApi {
     const idsParam = ids.join(',');
     const response = await fetch(`${this.baseUrl}/character/${idsParam}`);
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch characters');
-    }
-
     const data = await response.json();
+
+    if (!response.ok) {
+      throw new RickAndMortyApiError((data as any)?.error);
+    }
 
     // API returns object if single ID, array if multiple
     const characters = Array.isArray(data) ? data : [data];

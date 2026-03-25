@@ -35,7 +35,17 @@ export class EpisodeCharactersController {
                 })
               ),
             }),
-            400: z.object({ message: z.string() }),
+            400: z.object({
+              message: z.string(),
+              errors: z
+                .array(
+                  z.object({
+                    field: z.string(),
+                    message: z.string(),
+                  })
+                )
+                .optional(),
+            }),
           },
         },
       },
