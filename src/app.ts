@@ -1,7 +1,7 @@
-import fastify from 'fastify';
 import { fastifyCors } from '@fastify/cors';
-import { routes } from './routes';
+import fastify from 'fastify';
 import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
+import { routes } from './routes';
 
 export const app = fastify();
 

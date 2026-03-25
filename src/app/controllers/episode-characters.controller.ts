@@ -11,7 +11,30 @@ export class EpisodeCharactersController {
           summary: 'Get all characters information of an episode route',
           params: z.object({ id: z.coerce.number() }),
           response: {
-            200: z.object({ message: z.string() }),
+            200: z.object({
+              characters: z.array(
+                z.object({
+                  id: z.number(),
+                  name: z.string(),
+                  status: z.string(),
+                  species: z.string(),
+                  type: z.string(),
+                  gender: z.string(),
+                  origin: z.object({
+                    name: z.string(),
+                    url: z.string(),
+                  }),
+                  location: z.object({
+                    name: z.string(),
+                    url: z.string(),
+                  }),
+                  image: z.string(),
+                  episode: z.array(z.string()),
+                  url: z.string(),
+                  created: z.coerce.date(),
+                })
+              ),
+            }),
             400: z.object({ message: z.string() }),
           },
         },
@@ -21,9 +44,9 @@ export class EpisodeCharactersController {
 
         const episodeCharactersService = new EpisodeCharactersService();
 
-        const { message } = await episodeCharactersService.execute({ id });
+        const { characters } = await episodeCharactersService.execute({ id });
 
-        return reply.status(200).send({ message });
+        return reply.status(200).send({ characters });
       }
     );
   };
