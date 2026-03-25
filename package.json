@@ -6,6 +6,11 @@
   "scripts": {
     "build": "tsup-node",
     "dev": "tsx watch src/server.ts",
+    "test": "vitest run .spec.ts",
+    "test:watch": "vitest .spec.ts",
+    "test:e2e": "vitest run .e2e-spec.ts",
+    "test:e2e:watch": "vitest .e2e-spec.ts",
+    "test:coverage": "vitest run --coverage --reporter=verbose --reporter=junit",
     "prepare": "husky"
   },
   "dependencies": {
@@ -21,9 +26,14 @@
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
     "@types/node": "^25.5.0",
+    "@types/supertest": "^7.2.0",
+    "@vitest/coverage-v8": "^4.1.1",
     "husky": "^9.1.7",
+    "supertest": "^7.2.2",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.2"
+    "typescript": "^6.0.2",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.1"
   }
 }
